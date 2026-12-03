@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عصير المشكل الملكي | بقالة احمد الجويحي</title>
+    
+    <!-- استيراد خطوط جوجل العربية العصرية (Cairo & Tajawal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        mango: '#FFB800',
+                        strawberry: '#FF2A5F',
+                        avocado: '#4CAF50',
+                        royalGold: '#FFD700',
+                        deepBg: '#0F0A19',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0F0A19;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* خلفية متدرجة حيوية */
+        .hero-mesh {
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(255, 184, 0, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(255, 42, 95, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 50% 80%, rgba(76, 175, 80, 0.18) 0%, transparent 50%),
+                #0F0A19;
+        }
+
+        /* تأثير الزجاج العصري */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* أنيميشن الطفو للعناصر والفواكه */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-16px) rotate(4deg); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(14px) rotate(-5deg); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 165, 0, 0.3); }
+            50% { box-shadow: 0 0 35px rgba(255, 215, 0, 0.9), 0 0 65px rgba(255, 184, 0, 0.6); }
+        }
+        @keyframes goldShimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        @keyframes bubbleRise {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-120px) scale(1.2); opacity: 0; }
+        }
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .animate-float { animation: floatSlow 5s ease-in-out infinite; }
+        .animate-float-reverse { animation: floatReverse 6s ease-in-out infinite; }
+        .animate-spin-slow { animation: spinSlow 25s linear infinite; }
+
+        /* الأيقونة الذهبية المتوهجة الخاصة بالشيخ بو حسن */
+        .golden-glow-badge {
+            background: linear-gradient(135deg, #FFF3A1 0%, #FFD700 35%, #F59E0B 70%, #B45309 100%);
+            animation: pulseGlow 2.2s infinite ease-in-out;
+            position: relative;
+        }
+        .golden-glow-badge::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            background: linear-gradient(45deg, #FFD700, transparent, #FFF8DC, transparent, #FFD700);
+            z-index: -1;
+            animation: spinSlow 6s linear infinite;
+            opacity: 0.85;
+        }
+
+        .gold-text-shimmer {
+            background: linear-gradient(90deg, #FFD700, #FFF7CC, #FFB800, #FFD700);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldShimmer 3.5s linear infinite;
+        }
+
+        .gold-card-border {
+            border: 1.5px solid rgba(255, 215, 0, 0.45);
+            box-shadow: 0 15px 40px -10px rgba(255, 215, 0, 0.18);
+        }
+
+        /* فقاعات العصير */
+        .bubble-1 { animation: bubbleRise 3.5s infinite ease-in; }
+        .bubble-2 { animation: bubbleRise 4.2s infinite ease-in 1s; }
+        .bubble-3 { animation: bubbleRise 3.8s infinite ease-in 2s; }
+
+        /* تأثير ظهور العناصر عند التمرير */
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="hero-mesh selection:bg-amber-400 selection:text-black">
+
+    <!-- ==================== إشعار رأس الصفحة (شريط الترحيب بالبقالة) ==================== -->
+    <header class="sticky top-0 z-50 w-full">
+        <!-- شريط الإشعار العلوي المتوهج -->
+        <div class="relative overflow-hidden bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 text-white shadow-lg shadow-orange-500/20">
+            <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-center gap-3 text-center">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/20 backdrop-blur-sm animate-bounce text-sm">
+                    ✨
+                </span>
+                <p class="font-extrabold text-sm sm:text-base md:text-lg tracking-wide drop-shadow">
+                    بقالة احمد الجويحي ترحب بكم
+                </p>
+                <span class="hidden sm:inline-flex items-center gap-1.5 bg-black/25 px-3 py-0.5 rounded-full text-xs font-bold border border-white/20">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    طازج يومياً
+                </span>
+            </div>
+        </div>
+
+        <!-- شريط التنقل السفلي الشفاف -->
+        <nav class="glass-card border-t-0 border-x-0 border-b border-white/10">
+            <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-rose-500 flex items-center justify-center text-xl shadow-md group-hover:scale-110 transition-transform">
+                        🍹
+                    </div>
+                    <div>
+                        <span class="block font-black text-base sm:text-lg leading-tight text-white">بقالة احمد الجويحي</span>
+                        <span class="block text-[11px] text-amber-300 font-semibold">ركن العصائر الطازجة والمشكل</span>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <a href="#ingredients" class="hidden md:inline-block text-sm font-bold text-gray-300 hover:text-amber-300 transition">مكونات المشكل</a>
+                    <a href="#customize" class="hidden md:inline-block text-sm font-bold text-gray-300 hover:text-amber-300 transition">جهز طلبك</a>
+                    <a href="#booking-section" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 flex items-center gap-2 transition transform hover:scale-105 active:scale-95">
+                        <i class="fa-brands fa-whatsapp text-base sm:text-lg"></i>
+                        <span>احجز حبتك الآن</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== القسم الرئيسي (Hero Section) ==================== -->
+    <main>
+        <section class="relative pt-8 pb-16 md:pt-14 md:pb-24 overflow-hidden">
+            <!-- دوائر إضاءة خلفية -->
+            <div class="absolute top-20 -right-24 w-72 h-72 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-10 -left-24 w-80 h-80 bg-rose-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- النص التسويقي وأزرار الحجز السريعة -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-6 z-10">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-bold">
+                        <i class="fa-solid fa-fire text-orange-400"></i>
+                        <span>الأكثر طلباً في بقالة احمد الجويحي</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-black leading-tight">
+                        انتعاش يروي عطشك..
+                        <span class="block mt-2 bg-gradient-to-l from-amber-300 via-orange-400 to-rose-500 bg-clip-text text-transparent">
+                            عصير المشكل الطازج 100%
+                        </span>
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl mx-auto lg:mx-0 font-medium">
+                        طبقات غنية من أجود الفواكه الطبيعية الطازجة؛ مانجو مركز، فراولة منعشة، أفوكادو كريمي، وموز مع لمسة العسل والمكسرات الفاخرة. محضّر بكل حب ليصلك بارداً ومنعشاً!
+                    </p>
+
+                    <!-- شارات المميزات السريعة -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm font-bold text-amber-200 flex items-center gap-1.5">
+                            🥭 فواكه طبيعية 100%
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm font-bold text-rose-200 flex items-center gap-1.5">
+                            🧊 بارد ومنعش فوراً
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm font-bold text-emerald-200 flex items-center gap-1.5">
+                            ⚡ حجز سريع عبر الواتساب
+                        </span>
+                    </div>
+
+                    <!-- أزرار الحجز المباشر في الواجهة -->
+                    <div class="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-4">
+                        <a href="#booking-section" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-white font-black text-base sm:text-lg shadow-xl shadow-orange-500/30 flex items-center justify-center gap-3 transition transform hover:-translate-y-1">
+                            <span>احجز حبة مشكل الآن</span>
+                            <i class="fa-solid fa-arrow-left animate-pulse"></i>
+                        </a>
+                        <a href="#customize" class="px-6 py-4 rounded-2xl glass-card hover:bg-white/10 text-white font-bold text-base flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-sliders text-amber-400"></i>
+                            <span>تخصيص الكمية والإضافات</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- الرسم التوضيحي المتحرك لكأس عصير المشكل -->
+                <div class="lg:col-span-5 relative flex items-center justify-center">
+                    <!-- هالة دائرية متوهجة خلف الكأس -->
+                    <div class="absolute w-72 h-72 sm:w-80 sm:h-80 rounded-full border-2 border-dashed border-amber-400/30 animate-spin-slow"></div>
+                    <div class="absolute w-60 h-60 sm:w-64 sm:h-64 rounded-full bg-gradient-to-tr from-amber-500/30 via-rose-500/30 to-emerald-500/30 blur-2xl"></div>
+
+                    <!-- فواكه طائرة متحركة حول الكأس -->
+                    <div class="absolute -top-4 right-6 sm:right-10 text-4xl sm:text-5xl animate-float select-none drop-shadow-lg" title="مانجو">🥭</div>
+                    <div class="absolute top-12 left-4 sm:left-8 text-4xl sm:text-5xl animate-float-reverse select-none drop-shadow-lg" title="فراولة">🍓</div>
+                    <div class="absolute bottom-8 right-4 sm:right-8 text-4xl sm:text-5xl animate-float-reverse select-none drop-shadow-lg" title="أفوكادو">🥑</div>
+                    <div class="absolute bottom-14 left-6 sm:left-10 text-3xl sm:text-4xl animate-float select-none drop-shadow-lg" title="موز">🍌</div>
+
+                    <!-- SVG احترافي لكأس عصير المشكل متعدد الطبقات -->
+                    <div class="relative z-10 animate-float w-64 sm:w-72 md:w-80">
+                        <svg viewBox="0 0 300 400" class="w-full h-auto drop-shadow-[0_25px_35px_rgba(255,150,0,0.35)]">
+                            <defs>
+                                <!-- تدرجات طبقات العصير -->
+                                <linearGradient id="strawberryLayer" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#FF1E56"/>
+                                    <stop offset="100%" stop-color="#FF5E84"/>
+                                </linearGradient>
+                                <linearGradient id="mangoLayer" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#FF9E00"/>
+                                    <stop offset="100%" stop-color="#FFD000"/>
+                                </linearGradient>
+                                <linearGradient id="avocadoLayer" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#38B000"/>
+                                    <stop offset="100%" stop-color="#70E000"/>
+                                </linearGradient>
+                                <linearGradient id="creamTop" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFFDF7"/>
+                                    <stop offset="100%" stop-color="#FFE8B6"/>
+                                </linearGradient>
+                                <clipPath id="cupClip">
+                                    <path d="M75,115 L225,115 L202,345 C200,360 188,370 172,370 L128,370 C112,370 100,360 98,345 Z" />
+                                </clipPath>
+                            </defs>
+
+                            <!-- المصاصة (الشفاط) -->
+                            <rect x="185" y="25" width="14" height="140" rx="7" transform="rotate(16 185 25)" fill="#FF2A5F"/>
+                            <rect x="188" y="25" width="4" height="140" rx="2" transform="rotate(16 185 25)" fill="#FF8FA3"/>
+
+                            <!-- محتوى الكأس (الطبقات الملونة) -->
+                            <g clip-path="url(#cupClip)">
+                                <!-- الطبقة السفلية: فراولة -->
+                                <rect x="60" y="275" width="180" height="105" fill="url(#strawberryLayer)"/>
+                                <path d="M60,280 Q105,265 150,280 T240,280 L240,300 L60,300 Z" fill="url(#strawberryLayer)"/>
+                                
+                                <!-- الطبقة الوسطى: مانجو -->
+                                <rect x="60" y="195" width="180" height="85" fill="url(#mangoLayer)"/>
+                                <path d="M60,200 Q110,185 155,200 T240,200 L240,220 L60,220 Z" fill="url(#mangoLayer)"/>
+
+                                <!-- الطبقة العلوية: أفوكادو -->
+                                <rect x="60" y="130" width="180" height="70" fill="url(#avocadoLayer)"/>
+                                
+                                <!-- طبقة القشطة والعسل في الأعلى -->
+                                <path d="M65,110 L235,110 L235,142 Q195,155 150,140 Q105,125 65,142 Z" fill="url(#creamTop)"/>
+                                <!-- خطوط عسل ذهبية -->
+                                <path d="M85,125 Q115,148 145,128 T215,132" fill="none" stroke="#FFB703" stroke-width="6" stroke-linecap="round"/>
+                                
+                                <!-- فقاعات منعشة متحركة -->
+                                <circle cx="120" cy="310" r="5" fill="#ffffff" opacity="0.5" class="bubble-1"/>
+                                <circle cx="175" cy="260" r="6" fill="#ffffff" opacity="0.5" class="bubble-2"/>
+                                <circle cx="145" cy="220" r="4" fill="#ffffff" opacity="0.6" class="bubble-3"/>
+                            </g>
+
+                            <!-- حواف الكأس الزجاجية اللامعة -->
+                            <path d="M75,115 L225,115 L202,345 C200,360 188,370 172,370 L128,370 C112,370 100,360 98,345 Z" 
+                                  fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="5"/>
+                            
+                            <!-- انعكاس الضوء على الزجاج -->
+                            <path d="M92,135 L110,335" stroke="rgba(255,255,255,0.45)" stroke-width="6" stroke-linecap="round"/>
+                            
+                            <!-- غطاء الكأس المقوس -->
+                            <path d="M72,115 C72,70 228,70 228,115" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.7)" stroke-width="4"/>
+                            
+                            <!-- شريحة فراولة زينة على الحافة -->
+                            <circle cx="80" cy="112" r="18" fill="#FF1E56" stroke="#FFF" stroke-width="2"/>
+                            <circle cx="76" cy="108" r="2" fill="#FFD166"/>
+                            <circle cx="84" cy="114" r="2" fill="#FFD166"/>
+                            <circle cx="75" cy="117" r="2" fill="#FFD166"/>
+                        </svg>
+
+                        <!-- بطاقة صغيرة عائمة على الكأس -->
+                        <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-black font-black text-xs sm:text-sm shadow-lg">
+                            ⭐ خلطة بقالة الجويحي الخاصة
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== قسم الحجز المباشر عبر الواتساب (القسم الأهم) ==================== -->
+        <section id="booking-section" class="py-16 relative">
+            <div class="max-w-5xl mx-auto px-4">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <span class="inline-block px-4 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-bold text-xs sm:text-sm mb-3">
+                        <i class="fa-brands fa-whatsapp ml-1"></i> حجز فوري بضغطة زر
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white">
+                        احجز حبة المشكل الآن عبر الواتساب
+                    </h2>
+                    <p class="text-gray-300 mt-3 text-sm sm:text-base">
+                        اختر أحد الأرقام المعتمدة لـ <strong class="text-amber-300">بقالة احمد الجويحي</strong> وسيتم فتح الواتساب مباشرة برسالة جاهزة:
+                        <span class="inline-block mt-1 px-3 py-0.5 rounded-lg bg-white/10 text-amber-300 font-bold text-xs sm:text-sm">
+                            "احتاج حبه مشكل احجزها"
+                        </span>
+                    </p>
+                </div>
+
+                <!-- بطاقتا التواصل والحجز -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+                    
+                    <!-- البطاقة الأولى: الشيخ بو حسن (مع الأيقونة الذهبية المتوهجة) -->
+                    <div class="reveal glass-card gold-card-border rounded-3xl p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between group transition-transform duration-300 hover:-translate-y-1.5">
+                        <!-- لمعة ذهبية في الزاوية -->
+                        <div class="absolute -top-16 -left-16 w-40 h-40 bg-amber-400/20 rounded-full blur-2xl pointer-events-none"></div>
+                        
+                        <div>
+                            <!-- شارة VIP ذهبية -->
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-crown text-amber-400"></i>
+                                    <span>حجز سريع ومباشر</span>
+                                </span>
+                                <span class="text-xs text-amber-200/80 font-bold">متاح الآن</span>
+                            </div>
+
+                            <!-- الأيقونة الذهبية المتوهجة + الاسم والرقم -->
+                            <div class="flex items-center gap-4 sm:gap-5 mb-6">
+                                <!-- الأيقونة الذهبية المتوهجة -->
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full golden-glow-badge flex items-center justify-center shrink-0 shadow-2xl">
+                                    <i class="fa-solid fa-crown text-2xl sm:text-3xl text-amber-950 drop-shadow"></i>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-2xl sm:text-3xl font-black gold-text-shimmer">
+                                        الشيخ بو حسن
+                                    </h3>
+                                    <div class="flex items-center gap-2 mt-1.5 text-gray-200 font-bold text-lg sm:text-xl tracking-wider" dir="ltr">
+                                        <i class="fa-solid fa-phone-volume text-amber-400 text-sm"></i>
+                                        <span>781513038</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- معاينة نص الرسالة -->
+                            <div class="p-3.5 rounded-2xl bg-black/40 border border-amber-400/20 mb-6">
+                                <span class="block text-[11px] text-amber-300/80 font-bold mb-1">نص رسالة الحجز الجاهزة:</span>
+                                <p class="text-sm sm:text-base font-bold text-white preview-msg-text">
+                                    "احتاج حبه مشكل احجزها"
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- زر الواتساب للشيخ بو حسن -->
+                        <a id="wa-btn-buhassan"
+                           href="https://wa.me/967781513038?text=%D8%A7%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AD%D8%A8%D9%87%20%D9%85%D8%B4%D9%83%D9%84%20%D8%A7%D8%AD%D8%AC%D8%B2%D9%87%D8%A7"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 hover:from-amber-400 hover:to-yellow-400 text-amber-950 font-black text-base sm:text-lg shadow-lg shadow-amber-500/30 flex items-center justify-center gap-3 transition transform active:scale-95">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>احجز عند الشيخ بو حسن</span>
+                        </a>
+                    </div>
+
+                    <!-- البطاقة الثانية: فايز احمد -->
+                    <div class="reveal glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between border border-emerald-400/30 hover:border-emerald-400/60 transition-transform duration-300 hover:-translate-y-1.5">
+                        <div class="absolute -top-16 -left-16 w-40 h-40 bg-emerald-500/15 rounded-full blur-2xl pointer-events-none"></div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-bolt text-emerald-400"></i>
+                                    <span>تأكيد الطلب فوراً</span>
+                                </span>
+                                <span class="text-xs text-emerald-300/80 font-bold">متاح الآن</span>
+                            </div>
+
+                            <div class="flex items-center gap-4 sm:gap-5 mb-6">
+                                <!-- أيقونة أنيقة متناسقة -->
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shrink-0 shadow-lg shadow-emerald-500/30 border-2 border-emerald-200/40">
+                                    <i class="fa-brands fa-whatsapp text-3xl sm:text-4xl text-white"></i>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-2xl sm:text-3xl font-black text-white">
+                                        فايز احمد
+                                    </h3>
+                                    <div class="flex items-center gap-2 mt-1.5 text-gray-200 font-bold text-lg sm:text-xl tracking-wider" dir="ltr">
+                                        <i class="fa-solid fa-phone-volume text-emerald-400 text-sm"></i>
+                                        <span>782174131</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- معاينة نص الرسالة -->
+                            <div class="p-3.5 rounded-2xl bg-black/40 border border-white/10 mb-6">
+                                <span class="block text-[11px] text-emerald-300/80 font-bold mb-1">نص رسالة الحجز الجاهزة:</span>
+                                <p class="text-sm sm:text-base font-bold text-white preview-msg-text">
+                                    "احتاج حبه مشكل احجزها"
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- زر الواتساب لفايز احمد -->
+                        <a id="wa-btn-fayez"
+                           href="https://wa.me/967782174131?text=%D8%A7%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AD%D8%A8%D9%87%20%D9%85%D8%B4%D9%83%D9%84%20%D8%A7%D8%AD%D8%AC%D8%B2%D9%87%D8%A7"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-black text-base sm:text-lg shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-3 transition transform active:scale-95">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>احجز عند فايز احمد</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== أداة تخصيص الطلب التفاعلية (اختياري) ==================== -->
+        <section id="customize" class="py-12">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/15 reveal">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5 mb-6">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
+                                <span>🍹</span>
+                                <span>تريد أكثر من حبة أو إضافات خاصة؟</span>
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-300 mt-1">
+                                عدّل الكمية أو الإضافات وسيتحدث نص رسالة الواتساب تلقائياً في أزرار الحجز أعلاه!
+                            </p>
+                        </div>
+                        <button onclick="resetOrder()" class="self-start md:self-auto px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-amber-300 transition">
+                            إعادة للرسالة الافتراضية
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- اختيار العدد -->
+                        <div>
+                            <label class="block text-sm font-bold text-gray-200 mb-3">اختر العدد المطلوب:</label>
+                            <div class="grid grid-cols-4 gap-2.5" id="qty-selector">
+                                <button type="button" onclick="selectQty(1, this)" class="qty-btn active-qty py-3 rounded-xl font-black text-sm border border-amber-400 bg-amber-400/20 text-amber-300 transition">
+                                    1 حبة
+                                </button>
+                                <button type="button" onclick="selectQty(2, this)" class="qty-btn py-3 rounded-xl font-bold text-sm border border-white/10 bg-white/5 text-gray-300 hover:bg-white/10 transition">
+                                    2 حبتين
+                                </button>
+                                <button type="button" onclick="selectQty(3, this)" class="qty-btn py-3 rounded-xl font-bold text-sm border border-white/10 bg-white/5 text-gray-300 hover:bg-white/10 transition">
+                                    3 حبات
+                                </button>
+                                <button type="button" onclick="selectQty(5, this)" class="qty-btn py-3 rounded-xl font-bold text-sm border border-white/10 bg-white/5 text-gray-300 hover:bg-white/10 transition">
+                                    5 حبات
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- اختيار الإضافات -->
+                        <div>
+                            <label class="block text-sm font-bold text-gray-200 mb-3">إضافات مجانية / حسب الرغبة:</label>
+                            <div class="flex flex-wrap gap-2.5">
+                                <button type="button" onclick="toggleExtra('مع عسل ومكسرات', this)" class="extra-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-white/10 bg-white/5 text-gray-300 hover:bg-white/10 transition">
+                                    🍯 عسل ومكسرات
+                                </button>
+                                <button type="button" onclick="toggleExtra('بارد جداً بالثلج', this)" class="extra-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-white/10 bg-white/5 text-gray-300 hover:bg-white/10 transition">
+                                    🧊 بارد جداً
+                                </button>
+                                <button type="button" onclick="toggleExtra('بدون سكر إضافي', this)" class="extra-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-white/10 bg-white/5 text-gray-300 hover:bg-white/10 transition">
+                                    🌿 بدون سكر
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== قسم مكونات المشكل الفاخر ==================== -->
+        <section id="ingredients" class="py-16">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center max-w-xl mx-auto mb-12 reveal">
+                    <h2 class="text-3xl sm:text-4xl font-black text-white">
+                        سر الطعم الرهيب في كل رشفة
+                    </h2>
+                    <p class="text-gray-300 mt-2 text-sm sm:text-base">
+                        نختار الفواكه بعناية فائقة لنضمن لك قواماً كريمياً وطعماً لا يُنسى
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- مكون 1 -->
+                    <div class="reveal glass-card rounded-3xl p-6 text-center hover:border-amber-400/50 transition group">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-500/20 flex items-center justify-center text-4xl mb-4 group-hover:scale-110 transition-transform">
+                            🥭
+                        </div>
+                        <h3 class="text-xl font-black text-amber-300 mb-2">مانجو طازج مركز</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            عصير مانجو طبيعي ثقيل يمنح المشكل قوامه الذهبي الغني ونكهته الاستوائية.
+                        </p>
+                    </div>
+
+                    <!-- مكون 2 -->
+                    <div class="reveal glass-card rounded-3xl p-6 text-center hover:border-rose-400/50 transition group">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-rose-500/20 flex items-center justify-center text-4xl mb-4 group-hover:scale-110 transition-transform">
+                            🍓
+                        </div>
+                        <h3 class="text-xl font-black text-rose-400 mb-2">فراولة حمراء منعشة</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            حبات فراولة طازجة تضيف توازناً رائعاً بين الحلاوة والانتعاش في كل طبقة.
+                        </p>
+                    </div>
+
+                    <!-- مكون 3 -->
+                    <div class="reveal glass-card rounded-3xl p-6 text-center hover:border-emerald-400/50 transition group">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-500/20 flex items-center justify-center text-4xl mb-4 group-hover:scale-110 transition-transform">
+                            🥑
+                        </div>
+                        <h3 class="text-xl font-black text-emerald-400 mb-2">أفوكادو وموز كريمي</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            مزيج الطاقة والحيوية بقوام ناعم وكريمي يشبعك ويمدك بالنشاط طوال اليوم.
+                        </p>
+                    </div>
+
+                    <!-- مكون 4 -->
+                    <div class="reveal glass-card rounded-3xl p-6 text-center hover:border-yellow-400/50 transition group">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-yellow-500/20 flex items-center justify-center text-4xl mb-4 group-hover:scale-110 transition-transform">
+                            🍯
+                        </div>
+                        <h3 class="text-xl font-black text-yellow-300 mb-2">عسل ومكسرات ملكية</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            لمسة ختامية من العسل الطبيعي والمكسرات المقرمشة لتجربة مشكل ملكية متكاملة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== تذييل الصفحة (Footer) ==================== -->
+    <footer class="border-t border-white/10 bg-black/40 pt-10 pb-24 sm:pb-10">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-right">
+            <div>
+                <div class="flex items-center justify-center md:justify-start gap-2.5">
+                    <span class="text-2xl">🍹</span>
+                    <span class="text-xl font-black text-white">بقالة احمد الجويحي</span>
+                </div>
+                <p class="text-gray-400 text-sm mt-1">
+                    أجود أنواع عصير المشكل الطازج يومياً — خدمتكم شرف لنا.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 text-sm font-bold">
+                <a href="https://wa.me/967781513038?text=%D8%A7%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AD%D8%A8%D9%87%20%D9%85%D8%B4%D9%83%D9%84%20%D8%A7%D8%AD%D8%AC%D8%B2%D9%87%D8%A7" target="_blank" class="px-4 py-2 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 hover:bg-amber-500/25 transition flex items-center gap-2">
+                    <i class="fa-solid fa-crown"></i>
+                    <span>الشيخ بو حسن: 781513038</span>
+                </a>
+                <a href="https://wa.me/967782174131?text=%D8%A7%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AD%D8%A8%D9%87%20%D9%85%D8%B4%D9%83%D9%84%20%D8%A7%D8%AD%D8%AC%D8%B2%D9%87%D8%A7" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 hover:bg-emerald-500/25 transition flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>فايز احمد: 782174131</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- شريط حجز سريع عائم للهواتف في أسفل الشاشة -->
+    <div class="fixed bottom-0 inset-x-0 z-40 sm:hidden glass-card border-t border-white/15 p-2.5 flex items-center gap-2">
+        <a id="mobile-wa-buhassan"
+           href="https://wa.me/967781513038?text=%D8%A7%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AD%D8%A8%D9%87%20%D9%85%D8%B4%D9%83%D9%84%20%D8%A7%D8%AD%D8%AC%D8%B2%D9%87%D8%A7"
+           target="_blank"
+           class="flex-1 py-2.5 px-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-amber-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-md">
+            <i class="fa-solid fa-crown"></i>
+            <span>الشيخ بو حسن</span>
+        </a>
+        <a id="mobile-wa-fayez"
+           href="https://wa.me/967782174131?text=%D8%A7%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AD%D8%A8%D9%87%20%D9%85%D8%B4%D9%83%D9%84%20%D8%A7%D8%AD%D8%AC%D8%B2%D9%87%D8%A7"
+           target="_blank"
+           class="flex-1 py-2.5 px-2 rounded-xl bg-emerald-600 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-md">
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+            <span>فايز احمد</span>
+        </a>
+    </div>
+
+    <!-- كود الجافاسكربت للتفاعل وتحديث رسائل الواتساب -->
+    <script>
+        let selectedQty = 1;
+        let selectedExtras = [];
+
+        // تحديث روابط الواتساب ونصوص المعاينة بناءً على اختيارات المستخدم
+        function updateWhatsAppLinks() {
+            let baseText = "احتاج حبه مشكل احجزها";
+            
+            if (selectedQty === 2) {
+                baseText = "احتاج حبتين مشكل احجزها";
+            } else if (selectedQty > 2) {
+                baseText = `احتاج ${selectedQty} حبات مشكل احجزها`;
+            }
+
+            if (selectedExtras.length > 0) {
+                baseText += ` (${selectedExtras.join(" + ")})`;
+            }
+
+            const encodedText = encodeURIComponent(baseText);
+            const urlBuHassan = `https://wa.me/967781513038?text=${encodedText}`;
+            const urlFayez = `https://wa.me/967782174131?text=${encodedText}`;
+
+            // تحديث الروابط في الصفحة
+            document.getElementById('wa-btn-buhassan').href = urlBuHassan;
+            document.getElementById('wa-btn-fayez').href = urlFayez;
+            document.getElementById('mobile-wa-buhassan').href = urlBuHassan;
+            document.getElementById('mobile-wa-fayez').href = urlFayez;
+
+            // تحديث نص المعاينة في البطاقات
+            document.querySelectorAll('.preview-msg-text').forEach(el => {
+                el.textContent = `"${baseText}"`;
+            });
+        }
+
+        // اختيار الكمية
+        function selectQty(qty, btnElement) {
+            selectedQty = qty;
+            document.querySelectorAll('.qty-btn').forEach(btn => {
+                btn.classList.remove('border-amber-400', 'bg-amber-400/20', 'text-amber-300', 'font-black');
+                btn.classList.add('border-white/10', 'bg-white/5', 'text-gray-300', 'font-bold');
+            });
+            btnElement.classList.remove('border-white/10', 'bg-white/5', 'text-gray-300', 'font-bold');
+            btnElement.classList.add('border-amber-400', 'bg-amber-400/20', 'text-amber-300', 'font-black');
+            updateWhatsAppLinks();
+        }
+
+        // تفعيل/إلغاء الإضافات
+        function toggleExtra(extraText, btnElement) {
+            const index = selectedExtras.indexOf(extraText);
+            if (index > -1) {
+                selectedExtras.splice(index, 1);
+                btnElement.classList.remove('border-emerald-400', 'bg-emerald-500/20', 'text-emerald-300');
+                btnElement.classList.add('border-white/10', 'bg-white/5', 'text-gray-300');
+            } else {
+                selectedExtras.push(extraText);
+                btnElement.classList.remove('border-white/10', 'bg-white/5', 'text-gray-300');
+                btnElement.classList.add('border-emerald-400', 'bg-emerald-500/20', 'text-emerald-300');
+            }
+            updateWhatsAppLinks();
+        }
+
+        // إعادة الضبط للرسالة الافتراضية "احتاج حبه مشكل احجزها"
+        function resetOrder() {
+            selectedQty = 1;
+            selectedExtras = [];
+            const firstQtyBtn = document.querySelector('.qty-btn');
+            if (firstQtyBtn) selectQty(1, firstQtyBtn);
+            document.querySelectorAll('.extra-btn').forEach(btn => {
+                btn.classList.remove('border-emerald-400', 'bg-emerald-500/20', 'text-emerald-300');
+                btn.classList.add('border-white/10', 'bg-white/5', 'text-gray-300');
+            });
+            updateWhatsAppLinks();
+        }
+
+        // تفعيل أنيميشن الظهور التدريجي عند التمرير
+        function handleScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 60) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', handleScrollReveal);
+        window.addEventListener('load', handleScrollReveal);
+    </script>
+</body>
+</html>
