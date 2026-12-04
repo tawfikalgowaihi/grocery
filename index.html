@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دولال رستورانت | Dulal Miah Restaurant — بركة العوامر، الوكرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #b91c1c;
+      --primary-dark: #881313;
+      --accent: #d97706;
+      --bg: #fffbf7;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --shadow: 0 12px 30px rgba(28, 25, 23, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    body.en {
+      direction: ltr;
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 251, 247, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-ar {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .brand-en {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-lang {
+      background: #f5f5f4;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-whatsapp:hover {
+      background: #15803d;
+    }
+
+    .hero {
+      padding: 56px 0 44px;
+      background: radial-gradient(circle at top right, rgba(185, 28, 28, 0.08), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(217, 119, 6, 0.09), transparent 50%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(185, 28, 28, 0.1);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 22px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .meta-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      color: var(--primary);
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+
+    .info-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    section {
+      padding: 46px 0;
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(28, 25, 23, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .dish-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(217, 119, 6, 0.12);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .dish-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .dish-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .dish-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.98rem;
+    }
+
+    .order-mini {
+      background: #fef2f2;
+      color: var(--primary);
+      border: 1px solid #fecaca;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+
+    .order-mini:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .location-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    footer {
+      background: #1c1917;
+      color: #fafaf9;
+      padding: 28px 0;
+      margin-top: 20px;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .floating-wa {
+      position: fixed;
+      bottom: 20px;
+      inset-inline-end: 20px;
+      z-index: 50;
+      background: #16a34a;
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid,
+      .location-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <div class="brand">
+        <span class="brand-ar" data-i18n="brand_ar">دولال رستورانت</span>
+        <span class="brand-en" data-i18n="brand_en">Dulal Miah Restaurant</span>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-lang" id="langToggle" type="button">English</button>
+        <a class="btn btn-whatsapp" id="topWaBtn" href="https://wa.me/97455343367" target="_blank" rel="noopener" data-i18n="cta_wa">واتساب مباشر</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge" data-i18n="badge">بركة العوامر • بلدية الوكرة • قطر</span>
+          <h1 data-i18n="hero_title">أطباق طازجة ونكهات أصيلة يومياً في دولال رستورانت</h1>
+          <p data-i18n="hero_desc">نقدّم وجبات يومية ساخنة ومحضّرة بعناية في بركة العوامر ببلدية الوكرة، مع إمكانية الطلب أو الاستفسار السريع مباشرة عبر واتساب أو الاتصال الهاتفي.</p>
+          <div class="cta-row">
+            <a class="btn btn-whatsapp" id="heroWaBtn" href="https://wa.me/97455343367" target="_blank" rel="noopener" data-i18n="order_now">اطلب عبر واتساب</a>
+            <a class="btn btn-primary" href="tel:+97455343367" data-i18n="call_now">اتصال: 55343367</a>
+            <a class="btn btn-lang" href="#menu" data-i18n="view_menu">تصفح القائمة</a>
+          </div>
+          <div class="meta-pills">
+            <span class="meta-pill" data-i18n="rating_pill">★ 4.8 (12 تقييم)</span>
+            <span class="meta-pill" data-i18n="price_pill">نطاق الأسعار: 1 – 50 ر.ق</span>
+            <span class="meta-pill" data-i18n="hours_pill">يفتح السبت 12:00 ص</span>
+          </div>
+        </div>
+
+        <aside class="info-card">
+          <h2 data-i18n="quick_info">معلومات المطعم السريعة</h2>
+          <ul class="info-list">
+            <li>
+              <strong data-i18n="lbl_name">الاسم</strong>
+              <span>دولال رستورانت (Dulal Miah Restaurant)</span>
+            </li>
+            <li>
+              <strong data-i18n="lbl_area">الموقع</strong>
+              <span data-i18n="val_area">بركة العوامر، بلدية الوكرة</span>
+            </li>
+            <li>
+              <strong data-i18n="lbl_phone">الهاتف / واتساب</strong>
+              <a href="tel:+97455343367" style="color: var(--primary); font-weight: 800; text-decoration: none;">55343367</a>
+            </li>
+            <li>
+              <strong data-i18n="lbl_price">الأسعار</strong>
+              <span data-i18n="val_price">1 – 50 ر.ق</span>
+            </li>
+            <li>
+              <strong data-i18n="lbl_cr">السجل التجاري</strong>
+              <span>CR: 220301</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="menu_title">أبرز الأصناف والوجبات</h2>
+          <p data-i18n="menu_sub">نماذج للأصناف والأطباق — اختر أي صنف لبدء طلبك مباشرة عبر واتساب</p>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <section id="location">
+      <div class="container">
+        <div class="location-box">
+          <div>
+            <span class="badge" data-i18n="loc_badge">الوصول والتواصل</span>
+            <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 10px;" data-i18n="loc_title">بركة العوامر — بلدية الوكرة</h2>
+            <p style="color: var(--muted); margin-bottom: 18px;" data-i18n="loc_desc">للحجز أو الاستفسار عن توفر الوجبات والطلبات اليومية، تواصل معنا مباشرة على الرقم 55343367 عبر الاتصال أو واتساب.</p>
+            <div class="cta-row" style="margin-bottom: 0;">
+              <a class="btn btn-whatsapp" id="locWaBtn" href="https://wa.me/97455343367" target="_blank" rel="noopener" data-i18n="cta_wa">واتساب مباشر</a>
+              <a class="btn btn-primary" href="tel:+97455343367" data-i18n="call_now">اتصال: 55343367</a>
+            </div>
+          </div>
+          <div class="info-card" style="box-shadow: none; background: var(--bg);">
+            <h3 style="font-size: 1.05rem; margin-bottom: 10px; color: var(--primary);" data-i18n="note_title">ملاحظة عرض تجريبي</h3>
+            <p style="font-size: 0.9rem; color: var(--muted);" data-i18n="note_desc">هذه صفحة هبوط تجريبية مخصصة لعرض هوية دولال رستورانت (Dulal Miah Restaurant) وتسهيل تواصل العملاء عبر واتساب والهاتف.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong data-i18n="brand_ar">دولال رستورانت</strong> — <span data-i18n="brand_en">Dulal Miah Restaurant</span>
+      </div>
+      <div>
+        <span data-i18n="lbl_phone">الهاتف / واتساب</span>: <a href="tel:+97455343367" style="color: #fde68a; text-decoration: none; font-weight: 700;">55343367</a> • CR: 220301
+      </div>
+    </div>
+  </footer>
+
+  <a class="floating-wa" id="floatWaBtn" href="https://wa.me/97455343367" target="_blank" rel="noopener" data-i18n="cta_wa">واتساب مباشر</a>
+
+  <script>
+    const PHONE_WA = "97455343367";
+
+    const dishes = [
+      {
+        tagAr: "أطباق رئيسية",
+        tagEn: "Main Dishes",
+        titleAr: "أرز متبل ووجبات لحم ودجاج",
+        titleEn: "Spiced Rice & Meat / Chicken Meals",
+        descAr: "وجبات مطبوخة يومياً بتوابل متوازنة وتقديم ساخن ومناسب للغداء والعشاء.",
+        descEn: "Freshly cooked daily meals with balanced spices, served hot for lunch and dinner.",
+        priceAr: "حسب الطلب (1 – 50 ر.ق)",
+        priceEn: "On Request (1 – 50 QAR)"
+      },
+      {
+        tagAr: "مخبوزات وفطور",
+        tagEn: "Breads & Breakfast",
+        titleAr: "خبز طازج ووجبات صباحية",
+        titleEn: "Fresh Bread & Morning Plates",
+        descAr: "أصناف خفيفة وسريعة التحضير للفطور والوجبات اليومية المتنوعة.",
+        descEn: "Light and quick-prepared options for breakfast and everyday meals.",
+        priceAr: "حسب الطلب (1 – 50 ر.ق)",
+        priceEn: "On Request (1 – 50 QAR)"
+      },
+      {
+        tagAr: "إدامات وصوصات",
+        tagEn: "Curries & Sides",
+        titleAr: "إدامات متنوعة وأطباق جانبية",
+        titleEn: "Assorted Curries & Side Dishes",
+        descAr: "تشكيلة أطباق جانبية وإدامات تُكمّل الوجبة الرئيسية بنكهة غنية.",
+        descEn: "Variety of sides and curries crafted to complement your main meal.",
+        priceAr: "حسب الطلب (1 – 50 ر.ق)",
+        priceEn: "On Request (1 – 50 QAR)"
+      },
+      {
+        tagAr: "طلبات سريعة",
+        tagEn: "Quick Orders",
+        titleAr: "طلبات الأفراد والمجموعات",
+        titleEn: "Individual & Group Orders",
+        descAr: "تجهيز سريع للطلبات المباشرة عبر واتساب أو الهاتف في بركة العوامر.",
+        descEn: "Fast preparation for direct WhatsApp or phone orders in Birkat Al Awamer.",
+        priceAr: "حسب الطلب (1 – 50 ر.ق)",
+        priceEn: "On Request (1 – 50 QAR)"
+      }
+    ];
+
+    const i18n = {
+      ar: {
+        brand_ar: "دولال رستورانت",
+        brand_en: "Dulal Miah Restaurant",
+        cta_wa: "واتساب مباشر",
+        badge: "بركة العوامر • بلدية الوكرة • قطر",
+        hero_title: "أطباق طازجة ونكهات أصيلة يومياً في دولال رستورانت",
+        hero_desc: "نقدّم وجبات يومية ساخنة ومحضّرة بعناية في بركة العوامر ببلدية الوكرة، مع إمكانية الطلب أو الاستفسار السريع مباشرة عبر واتساب أو الاتصال الهاتفي.",
+        order_now: "اطلب عبر واتساب",
+        call_now: "اتصال: 55343367",
+        view_menu: "تصفح القائمة",
+        rating_pill: "★ 4.8 (12 تقييم)",
+        price_pill: "نطاق الأسعار: 1 – 50 ر.ق",
+        hours_pill: "يفتح السبت 12:00 ص",
+        quick_info: "معلومات المطعم السريعة",
+        lbl_name: "الاسم",
+        lbl_area: "الموقع",
+        val_area: "بركة العوامر، بلدية الوكرة",
+        lbl_phone: "الهاتف / واتساب",
+        lbl_price: "الأسعار",
+        val_price: "1 – 50 ر.ق",
+        lbl_cr: "السجل التجاري",
+        menu_title: "أبرز الأصناف والوجبات",
+        menu_sub: "نماذج للأصناف والأطباق — اختر أي صنف لبدء طلبك مباشرة عبر واتساب",
+        loc_badge: "الوصول والتواصل",
+        loc_title: "بركة العوامر — بلدية الوكرة",
+        loc_desc: "للحجز أو الاستفسار عن توفر الوجبات والطلبات اليومية، تواصل معنا مباشرة على الرقم 55343367 عبر الاتصال أو واتساب.",
+        note_title: "ملاحظة عرض تجريبي",
+        note_desc: "هذه صفحة هبوط تجريبية مخصصة لعرض هوية دولال رستورانت (Dulal Miah Restaurant) وتسهيل تواصل العملاء عبر واتساب والهاتف.",
+        order_item: "اطلب الصنف"
+      },
+      en: {
+        brand_ar: "Dulal Miah Restaurant",
+        brand_en: "دولال رستورانت",
+        cta_wa: "WhatsApp",
+        badge: "Birkat Al Awamer • Al Wakrah • Qatar",
+        hero_title: "Fresh Daily Meals & Authentic Flavors at Dulal Miah Restaurant",
+        hero_desc: "Serving warm, freshly prepared daily dishes in Birkat Al Awamer, Al Wakrah, with instant ordering and inquiries via WhatsApp or phone.",
+        order_now: "Order on WhatsApp",
+        call_now: "Call: 55343367",
+        view_menu: "View Menu",
+        rating_pill: "★ 4.8 (12 reviews)",
+        price_pill: "Price Range: 1 – 50 QAR",
+        hours_pill: "Opens Sat 12:00 AM",
+        quick_info: "Quick Restaurant Info",
+        lbl_name: "Name",
+        lbl_area: "Location",
+        val_area: "Birkat Al Awamer, Al Wakrah",
+        lbl_phone: "Phone / WhatsApp",
+        lbl_price: "Prices",
+        val_price: "1 – 50 QAR",
+        lbl_cr: "Commercial Reg.",
+        menu_title: "Featured Menu Highlights",
+        menu_sub: "Sample menu categories — select any item to start an order directly on WhatsApp",
+        loc_badge: "Location & Contact",
+        loc_title: "Birkat Al Awamer — Al Wakrah",
+        loc_desc: "For daily meal availability, bookings, or orders, reach out directly at 55343367 via phone call or WhatsApp.",
+        note_title: "Live Demo Preview Note",
+        note_desc: "This is a live landing page preview designed for Dulal Miah Restaurant to streamline customer inquiries via WhatsApp and phone.",
+        order_item: "Order Item"
+      }
+    };
+
+    let currentLang = "ar";
+
+    function buildWaLink(text) {
+      return `https://wa.me/${PHONE_WA}?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      grid.innerHTML = dishes.map((item) => {
+        const tag = currentLang === "ar" ? item.tagAr : item.tagEn;
+        const title = currentLang === "ar" ? item.titleAr : item.titleEn;
+        const desc = currentLang === "ar" ? item.descAr : item.descEn;
+        const price = currentLang === "ar" ? item.priceAr : item.priceEn;
+        const msg = currentLang === "ar"
+          ? `مرحباً دولال رستورانت، أود الاستفسار / الطلب عن: ${item.titleAr}`
+          : `Hello Dulal Miah Restaurant, I would like to inquire / order: ${item.titleEn}`;
+        return `
+          <article class="menu-card">
+            <div>
+              <span class="dish-tag">${tag}</span>
+              <h3 class="dish-title">${title}</h3>
+              <p class="dish-desc">${desc}</p>
+            </div>
+            <div class="dish-footer">
+              <span class="price">${price}</span>
+              <a class="order-mini" href="${buildWaLink(msg)}" target="_blank" rel="noopener">${i18n[currentLang].order_item}</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.body.classList.toggle("en", lang === "en");
+      document.getElementById("langToggle").textContent = lang === "ar" ? "English" : "العربية";
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      const defaultMsg = lang === "ar"
+        ? "مرحباً دولال رستورانت، أود الطلب أو الاستفسار عن وجباتكم."
+        : "Hello Dulal Miah Restaurant, I would like to order or ask about your meals.";
+      const waUrl = buildWaLink(defaultMsg);
+      ["topWaBtn", "heroWaBtn", "locWaBtn", "floatWaBtn"].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.href = waUrl;
+      });
+
+      renderMenu();
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      applyLanguage(currentLang === "ar" ? "en" : "ar");
+    });
+
+    applyLanguage("ar");
+  </script>
+</body>
+</html>
